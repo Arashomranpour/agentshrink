@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Arashomranpour/agentshrink",
+  "title": "agentshrink",
+  "description": "Shrink a long failing AI agent run to the few steps that cause it, and export a pytest test.",
+  "repository": {
+    "url": "https://github.com/Arashomranpour/agentshrink",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "agentshrink",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "AGENTSHRINK_ROOT",
+          "description": "Project folder. Files are only read and written below it. Default: current folder",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        },
+        {
+          "name": "AGENTSHRINK_TARGET",
+          "description": "Runner that shrink_case may execute, as module:function or path/file.py:function",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "AGENTTRACE_DB",
+          "description": "AgentTrace database for import_trace. Default: ~/.agenttrace/traces.db",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}

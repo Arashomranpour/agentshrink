@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentshrink"
+version = "0.1.0"
+description = "Turn a long failing AI agent run into the shortest one that still fails, and save it as a pytest test."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alex Omra" }]
+keywords = ["ai-agents", "delta-debugging", "testing", "debugging", "llm", "mcp", "pytest"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Debuggers",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
+]
+dependencies = ["mcp>=1.9,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "agenttrace-mcp>=0.1.2"]
+
+[project.scripts]
+agentshrink = "agentshrink.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Arashomranpour/agentshrink"
+Repository = "https://github.com/Arashomranpour/agentshrink"
+Issues = "https://github.com/Arashomranpour/agentshrink/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentshrink"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src"]
+check_untyped_defs = true
