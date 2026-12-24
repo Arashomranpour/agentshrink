@@ -3,6 +3,9 @@
 <!-- mcp-name: io.github.Arashomranpour/agentshrink -->
 
 [![CI](https://github.com/Arashomranpour/agentshrink/actions/workflows/ci.yml/badge.svg)](https://github.com/Arashomranpour/agentshrink/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/agentshrink?cacheSeconds=3600&label=pypi)](https://pypi.org/project/agentshrink/)
+[![Python](https://img.shields.io/pypi/pyversions/agentshrink?cacheSeconds=3600&label=python)](https://pypi.org/project/agentshrink/)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.Arashomranpour%2Fagentshrink-blue)](https://registry.modelcontextprotocol.io/?q=io.github.Arashomranpour/agentshrink)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Turn a long failing AI agent run into the shortest one that still fails, and save it as a pytest test.**
@@ -122,6 +125,8 @@ Reproduce with `python benchmarks/planted_bugs.py`. These are simulated failures
 
 ## MCP server
 
+Listed in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.Arashomranpour/agentshrink) as `io.github.Arashomranpour/agentshrink`.
+
 A coding agent (Claude, Cursor, any MCP client) can import, shrink and inspect runs for you.
 
 ```json
@@ -151,6 +156,10 @@ The calling model cannot choose what code runs: only your `--target` is executed
 - **It shows what is needed to trigger the failure**, not why the model reacts to it.
 - **Rare failures are expensive.** Failures below 20% are refused by default (`min_rate`).
 - **Case files contain your recorded data.** Check them for secrets before you commit them.
+
+## Related
+
+[selfharden](https://github.com/Arashomranpour/selfharden) reads agentshrink cases and turns the failure into a proved policy rule.
 
 ## Development
 
