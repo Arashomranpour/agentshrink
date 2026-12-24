@@ -157,9 +157,14 @@ The calling model cannot choose what code runs: only your `--target` is executed
 - **Rare failures are expensive.** Failures below 20% are refused by default (`min_rate`).
 - **Case files contain your recorded data.** Check them for secrets before you commit them.
 
-## Related
+## Related tools
 
-[selfharden](https://github.com/Arashomranpour/selfharden) reads agentshrink cases and turns the failure into a proved policy rule.
+More open-source MCP servers for reliable AI agents:
+
+- [AgentTrace](https://github.com/Arashomranpour/AgentTrace) records what an agent did: LLM calls, tools, errors, latency and tokens.
+- [selfharden](https://github.com/Arashomranpour/selfharden) repairs an AgentGuard policy after a failure and proves the fix.
+- [AgentGuard](https://github.com/Arashomranpour/AgentGuard) allows, denies or asks a human for every tool call.
+- [VerifierMCP](https://github.com/Arashomranpour/Verifier_MCP) lets a model check its math, code, SQL, JSON and regex.
 
 ## Development
 
